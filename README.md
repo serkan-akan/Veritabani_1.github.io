@@ -1,29 +1,25 @@
-# Veritabanı I · Haftalık Ders İçerikleri
+# Veri Tabanı I · Etkileşimli Ders Alanı
 
-Bu depo, Öğr. Gör. Serkan Akan'ın Veritabanı I dersi için hazırladığı web tabanlı ders notlarını içerir.
+Bu GitHub Pages sitesi, 515012160 kodlu Veri Tabanı I dersini Bologna Bilgi Paketi haftalık akışıyla çalışmak için hazırlandı.
 
-## Ders sayfası
+## Öğrenci alanı
 
-[index.html dosyasından haftalık içerik kataloğuna gidin](index.html).
+[14 haftalık ders planını ve çalışma alanını aç](https://serkan-akan.github.io/Veritabani_1.github.io/)
 
-## Depoda bulunan içerikler
+## Ders bilgisi
 
-| Hafta | Başlık |
-|---:|---|
-| 1 | Veritabanına giriş ve temel SQL |
-| 2 | SQL sözdizimi ve veri sorgulama |
-| 3 | Veri ekleme: INSERT |
+- Program: Bilgisayar Programcılığı
+- Yarıyıl: 2
+- Haftalık ders: 3+0
+- AKTS: 4
 
-Ders sayfasında yalnızca depoda bulunan içerikler bağlantı olarak gösterilir. Yeni haftalar eklendikçe katalog güncellenir.
+Her hafta öğrenme kazanımları, konu anlatımı, SQL/uygulama örneği, adım adım açıklama, sık yapılan hata, uygulama görevi ve kısa öz değerlendirme sorusu içerir. Notlar, ilerleme ve yanıtlar öğrencinin tarayıcısında saklanır.
 
-## Yerel görüntüleme
+## Kaynaklar ve özgünlük
 
-Depoyu bilgisayarınıza indirin ve `index.html` dosyasını bir tarayıcıda açın. Ders notları ek kurulum gerektirmeyen HTML ve CSS dosyalarıdır.
+Konu sırası Dumlupınar Üniversitesi Bologna Bilgi Paketiyle eşleştirilmiştir. Açıklamalar ve örnekler özgün hazırlanmıştır; Microsoft SQL Server belgeleri ileri okuma içindir. Dış sitelerin metinleri veya tasarımları kopyalanmamıştır.
 
-## İlgili depo
+- [Bologna Bilgi Paketi](https://obs.dpu.edu.tr/oibs/bologna/progAbout.aspx?lang=tr&curSunit=51501)
+- [Microsoft Learn · Transact-SQL](https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver17)
 
-[Veritabanı I ders notları ve dönem planı](https://github.com/serkan-akan/Veritaban-I)
-
----
-
-**Öğretim elemanı:** Öğr. Gör. Serkan Akan · **Dil:** Türkçe
+Statik HTML, CSS ve JavaScript kullanır; ek paket gerektirmez.
