@@ -1,0 +1,97 @@
+<!DOCTYPE html>  
+<html lang="tr">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Veri Ekleme (INSERT) - Gelişmiş Örnekler</title>  
+    <link rel="stylesheet" href="styles.css">  
+</head>  
+<body class="lesson-page">
+<a class="back-link" href="index.html">← Veritabanı I ders ana sayfası</a>  
+
+<h1>Veri Ekleme (INSERT) - Gelişmiş Örnekler</h1>  
+
+<h2>1. INSERT INTO Komutu</h2>  
+<p><span class="keyword">INSERT INTO</span> komutu, veritabanına yeni veri eklemek için kullanılır.</p>  
+<pre><code>  
+<span class="keyword">INSERT INTO</span> ogrenciler (isim, yas, bolum)   
+<span class="keyword">VALUES</span> ('Ali', 20, 'Bilgisayar Mühendisliği');  
+</code></pre>  
+
+<h2>2. Çoklu Satır Ekleme</h2>  
+<p>Birden fazla satırı tek bir komutla ekleyebilirsiniz.</p>  
+<pre><code>  
+<span class="keyword">INSERT INTO</span> ogrenciler (isim, yas, bolum)   
+<span class="keyword">VALUES</span>   
+('Ayşe', 22, 'Elektrik Mühendisliği'),  
+('Mehmet', 21, 'Makine Mühendisliği'),  
+('Fatma', 23, 'İnşaat Mühendisliği');  
+</code></pre>  
+
+<h3>Ekstra Örnekler</h3>  
+
+<h4>A. Tek Satır Ekleme</h4>  
+<p>Tek bir satır ekleme örneği:</p>  
+<pre><code>  
+<span class="keyword">INSERT INTO</span> kitaplar (kitap_adi, yazar, yayin_yili)   
+<span class="keyword">VALUES</span> ('1984', 'George Orwell', 1949);  
+</code></pre>  
+
+<h4>B. Çoklu Satır Ekleme</h4>  
+<p>Çoklu satır ekleme örneği:</p>  
+<pre><code>  
+<span class="keyword">INSERT INTO</span> kitaplar (kitap_adi, yazar, yayin_yili)   
+<span class="keyword">VALUES</span>   
+('Hayvan Çiftliği', 'George Orwell', 1945),  
+('Suç ve Ceza', 'Fyodor Dostoyevski', 1866),  
+('Savaş ve Barış', 'Lev Tolstoy', 1869);  
+</code></pre>  
+
+<h4>C. Eksik Sütunlarla Veri Ekleme</h4>  
+<p>Yalnızca bazı sütunlarla veri ekleme mümkün:</p>  
+<pre><code>  
+<span class="keyword">INSERT INTO</span> ogrenciler (isim, yas)   
+<span class="keyword">VALUES</span> ('Zeynep', 19);  
+</code></pre>  
+<p>Burada <strong>bolum</strong> sütunu belirtilmediği için varsayılan değer kullanılır.</p>  
+
+<h4>D. Varsayılan Değerlerle Veri Ekleme</h4>  
+<p>Varsayılan değer tanımlı bir sütun için değer vermeden ekleme yapmak:</p>  
+<pre><code>  
+<span class="keyword">INSERT INTO</span> ogrenciler (isim)   
+<span class="keyword">VALUES</span> ('Ahmet');  
+</code></pre>  
+
+<h4>E. Farklı Veri Türleriyle Veri Ekleme</h4>  
+<p>Numara, string ve tarih gibi farklı veri türlerini içeren bir örnek:</p>  
+<pre><code>  
+<span class="keyword">INSERT INTO</span> etkinlikler (etkinlik_adi, tarih, katilimci_sayisi)   
+<span class="keyword">VALUES</span> ('Yaz Kampı', '2025-06-15', 30);  
+</code></pre>  
+
+<h4>F. Kontrol Operatörleri ile Veri Ekleme</h4>  
+<p>Bir koşulu sağlayarak veri eklemek için örnek (örneğin, bir kullanıcı adı olmadan ekleme yapmak istemiyoruz):</p>  
+<pre><code>  
+<span class="keyword">INSERT INTO</span> kullanicilar (kullanici_adi, email)   
+<span class="keyword">VALUES</span> ('kullanici123', 'user@örnek.com')  
+<span class="keyword">WHERE</span> NOT EXISTS (  
+    <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> kullanicilar   
+    <span class="keyword">WHERE</span> kullanici_adi = 'kullanici123'  
+);  
+</code></pre>  
+
+<h2>3. Ödevler</h2>  
+<p>Farklı tablolara veri ekleme sorguları yazın. İşte bazı örnekler:</p>  
+<pre><code>  
+<span class="keyword">INSERT INTO</span> ogrenciler (isim, yas, bolum)   
+<span class="keyword">VALUES</span> ('Ali', 20, 'Bilgisayar Mühendisliği');  
+
+<span class="keyword">INSERT INTO</span> kitaplar (kitap_adi, yazar, yayin_yili)   
+<span class="keyword">VALUES</span> ('1984', 'George Orwell', 1949);  
+
+<span class="keyword">INSERT INTO</span> etkinlikler (etkinlik_adi, tarih, katilimci_sayisi)   
+<span class="keyword">VALUES</span> ('Konferans', '2025-03-10', 100);  
+</code></pre>  
+
+</body>  
+</html>

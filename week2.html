@@ -1,0 +1,108 @@
+<!DOCTYPE html>  
+<html lang="tr">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>SQL Sözdizimi ve Kullanımı</title>  
+    <link rel="stylesheet" href="styles.css">  
+</head>  
+<body class="lesson-page">
+<a class="back-link" href="index.html">← Veritabanı I ders ana sayfası</a>  
+
+<h1>SQL Sözdizimi ve Kullanımı</h1>  
+
+<h2>1. SQL Syntax (SQL Sözdizimi)</h2>  
+<p>SQL sözdizimi, belirli bir standart çerçevesinde yapılandırılmıştır. SQL sorgularında büyük/küçük harf duyarlılığı yoktur, ancak anahtar kelimeler (<span class="keyword">SELECT</span>, <span class="keyword">FROM</span>, <span class="keyword">WHERE</span> gibi) genellikle büyük harf ile yazılır.</p>  
+
+<h3>Temel SQL Sorgu Yapısı</h3>  
+<pre><code>  
+<span class="keyword">SELECT</span> sütun_adı <span class="keyword">FROM</span> tablo_adı <span class="keyword">WHERE</span> koşul;  
+</code></pre>  
+<p>Bu yapı şu anlama gelir:</p>  
+<ul>  
+    <li><span class="keyword">SELECT</span> → Getirmek istediğimiz sütunları belirleriz.</li>  
+    <li><span class="keyword">FROM</span> → Hangi tablodan veriyi çekeceğimizi belirtiriz.</li>  
+    <li><span class="keyword">WHERE</span> → Verileri filtrelemek için koşul belirleriz.</li>  
+</ul>   
+
+<h2>2. SQL SELECT İfadesi (SQL’de Veri Seçme)</h2>  
+<p>SELECT ifadesi, veritabanından veri almak için kullanılır. SQL'in en temel ve en çok kullanılan sorgusudur.</p>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler;  
+</code></pre>  
+
+<h2>3. SQL WHERE Maddesi (Koşullu Sorgular)</h2>  
+<p>WHERE ifadesi, belirli bir koşulu sağlayan verileri seçmek için kullanılır. Aşağıda çeşitli operatörler ile örnekler verilmiştir:</p>  
+
+<h3>1. Eşitlik Operatörü (=)</h3>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">WHERE</span> Bolum = 'Bilgisayar Mühendisliği';  
+</code></pre>  
+<p>Bu sorgu, bölüm adı "Bilgisayar Mühendisliği" olan öğrencileri listeler.</p>  
+
+<h3>2. Eşit Değil Operatörü (<> veya !=)</h3>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">WHERE</span> Yas <> 18;  
+</code></pre>  
+<p>Yaşı 18 olmayan öğrencileri getirir.</p>  
+
+<h3>3. Büyük (>) ve Küçük (<) Operatörleri</h3>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">WHERE</span> Yas > 20;  
+</code></pre>  
+<p>Yaşı 20’den büyük olan öğrencileri listeler.</p>  
+
+<h3>4. Büyük Eşit (>=) ve Küçük Eşit (<=) Operatörleri</h3>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">WHERE</span> Yas >= 18;  
+</code></pre>  
+<p>Yaşı 18 ve üzeri olan öğrencileri listeleyecektir.</p>  
+
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">WHERE</span> Yas <= 25;  
+</code></pre>  
+<p>Yaşı 25 ve altındaki öğrencileri listeler.</p>  
+
+<h3>5. AND Operatörü</h3>  
+<p>Birden fazla koşul belirlemek için <span class="keyword">AND</span> operatörünü kullanırız:</p>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">WHERE</span> Yas > 20 <span class="keyword">AND</span> Bolum = 'Matematik';  
+</code></pre>  
+<p>Yaşı 20’den büyük ve bölümü "Matematik" olan öğrencileri getirir.</p>  
+
+<h3>6. OR Operatörü</h3>  
+<p>Farklı alternatifler sunmak için <span class="keyword">OR</span> operatörü kullanılır:</p>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">WHERE</span> Bolum = 'Bilgisayar Mühendisliği' <span class="keyword">OR</span> Bolum = 'Elektrik Mühendisliği';  
+</code></pre>  
+<p>Bölümü "Bilgisayar Mühendisliği" veya "Elektrik Mühendisliği" olan öğrencileri listeler.</p>  
+
+<h3>7. NOT Operatörü</h3>  
+<p>Bir koşulu etkisiz hale getirmek için <span class="keyword">NOT</span> operatörü kullanılır:</p>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">WHERE</span> NOT Bolum = 'Biyoloji';  
+</code></pre>  
+<p>Bölümü "Biyoloji" olmayan öğrencileri listeleyecektir.</p>  
+
+<h2>4. SQL ORDER BY İfadesi (Sıralama)</h2>  
+<p>Veri sonuçlarını belirli bir sıraya göre düzenlemek için <span class="keyword">ORDER BY</span> ifadesi kullanılır.</p>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">ORDER BY</span> Yas ASC;  
+</code></pre>  
+<p>Öğrencileri yaşa göre artan sırayla listeler. <span class="keyword">DESC</span> kullanarak azalan sıralama yapabilirsiniz:</p>  
+<pre><code>  
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Ogrenciler <span class="keyword">ORDER BY</span> Yas DESC;  
+</code></pre>  
+
+<h2>5. SQL GROUP BY İfadesi (Gruplama)</h2>  
+<p>Verileri belirli sütunlara göre gruplamak için <span class="keyword">GROUP BY</span> ifadesi kullanılır.</p>  
+<pre><code>  
+<span class="keyword">SELECT</span> Bolum, COUNT(*) <span class="keyword">FROM</span> Ogrenciler <span class="keyword">GROUP BY</span> Bolum;  
+</code></pre>  
+<p>Her bölümdeki öğrenci sayısını listeleyecektir.</p>  
+
+<h2>Sonuç</h2>  
+<p>Bu belgede, SQL'in temel sözdizimi, SELECT ifadesi, WHERE koşulu, veri sıralama ve gruplama işlemleri ile ilgili bilgiler elde ettiniz. SQL, veritabanları ile çalışırken veri yönetimi ve analizi için son derece etkili bir araçtır.</p>  
+
+</body>  
+</html>

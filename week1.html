@@ -1,0 +1,81 @@
+<!DOCTYPE html>  
+<html lang="tr">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Hafta 1: Giriş ve Temel SQL</title>  
+    <link rel="stylesheet" href="styles.css">  
+</head>  
+<body class="lesson-page">
+<a class="back-link" href="index.html">← Veritabanı I ders ana sayfası</a>  
+
+<h1>Hafta 1: Giriş ve Temel SQL</h1>  
+
+<h2>Veritabanı Nedir?</h2>  
+<p>Veritabanı, verilerin düzenli bir şekilde saklandığı ve yönetildiği bir sistemdir. Verileri organize etmek, depolamak, geri almak ve yönetmek için kullanılır.</p>  
+
+<h2>Veritabanı Yönetim Sistemleri (DBMS)</h2>  
+<p>DBMS (Database Management System), veritabanlarını oluşturmak, yönetmek ve manipüle etmek için kullanılan yazılım sistemleridir.</p>  
+
+<h2>Popüler DBMS Örnekleri</h2>  
+<ul>  
+    <li>MySQL: Açık kaynak kodlu, hızlı ve yaygın bir DBMS.</li>  
+    <li>PostgreSQL: Gelişmiş özellikleri ile öne çıkan, açık kaynaklı bir DBMS.</li>  
+    <li>Oracle: Büyük şirketler tarafından tercih edilen ticari bir DBMS.</li>  
+    <li>Microsoft SQL Server: Microsoft tarafından geliştirilen kurumsal bir DBMS.</li>  
+</ul>  
+
+<h2>Temel SQL Kavramları</h2>  
+
+<h3>1️⃣ Primary Key (Birincil Anahtar)</h3>  
+<p>Primary Key, bir tabloda her satırı benzersiz şekilde tanımlayan bir alan veya alanlar bütünüdür.</p>  
+<pre><code>  
+<span class="keyword">CREATE TABLE</span> Öğrenciler (  
+    OgrenciID <span class="keyword">INT</span> <span class="keyword">PRIMARY KEY</span>,  
+    Ad <span class="keyword">VARCHAR</span>(50),  
+    Soyad <span class="keyword">VARCHAR</span>(50)  
+);  
+</code></pre>  
+
+<h3>2️⃣ Foreign Key (Yabancı Anahtar)</h3>  
+<p>Foreign Key, bir tabloyu başka bir tabloyla ilişkilendirmek için kullanılır.</p>  
+<pre><code>  
+<span class="keyword">CREATE TABLE</span> Notlar (  
+    NotID <span class="keyword">INT</span> <span class="keyword">PRIMARY KEY</span>,  
+    OgrenciID <span class="keyword">INT</span>,  
+    DersAdi <span class="keyword">VARCHAR</span>(100),  
+    NotDegeri <span class="keyword">INT</span>,  
+    <span class="keyword">FOREIGN KEY</span> (OgrenciID) <span class="keyword">REFERENCES</span> Öğrenciler(OgrenciID)  
+);  
+</code></pre>  
+
+<h3>3️⃣ Unique Key (Benzersiz Anahtar)</h3>  
+<p>Unique Key, bir alanın her satırda farklı olmasını sağlar. Ancak, NULL değerine izin verebilir.</p>  
+
+<h3>4️⃣ Index (Dizin)</h3>  
+<p>Index, verilerin daha hızlı aranmasını sağlayan bir yapıdır.</p>  
+
+<h3>5️⃣ Normalization (Normalizasyon)</h3>  
+<p>Veritabanının daha verimli çalışması ve veri tekrarını önlemek için kullanılan bir tasarım yöntemidir.</p>  
+
+<h2>Neden SQL Bilmeliyiz?</h2>  
+<ul>  
+    <li>Veri Yönetimi: SQL, veri saklama, düzenleme ve analiz yapma konusunda kritik bir beceridir.</li>  
+    <li>Kariyer Olanakları: Veri analistleri, yazılımcılar ve sistem yöneticileri için önemlidir.</li>  
+    <li>Verimlilik: Karmaşık sorgular yazarak veri manipülasyonu yapmamıza olanak tanır.</li>  
+</ul>  
+
+<h2>Veritabanı Güvenliği ve İzleme Mekanizmaları</h2>  
+<ol>  
+    <li><strong>Log Kayıtları (Audit Logs)</strong>: Çoğu veritabanı yönetim sistemi, yapılan işlemleri loglarda kaydeder.</li>  
+    <li><strong>Yetkilendirme ve Rol Yönetimi</strong>: DBA'nın bile tam yetkili olması gerekmez, erişim kısıtlanabilir.</li>  
+    <li><strong>Veri Yedekleme ve Geri Yükleme (Backup & Restore)</strong>: Düzenli yedekleme alınarak, yasa dışı işlemler geri alınabilir.</li>  
+    <li><strong>Anomali Tespiti ve Güvenlik Sistemleri</strong>: Olağandışı aktiviteler tespit edilerek güvenlik önlemleri alınabilir.</li>  
+    <li><strong>IP ve Cihaz İzleme</strong>: Kimin, hangi IP adresinden ve cihazdan işlem yaptığı kaydedilir.</li>  
+</ol>  
+
+<h2>Sonuç</h2>  
+<p>Veritabanlarında yasa dışı işlemler, loglama ve güvenlik önlemleri sayesinde tespit edilebilir. Bir DBA bile iz bırakmadan işlem yapamaz.</p>  
+
+</body>  
+</html>  
